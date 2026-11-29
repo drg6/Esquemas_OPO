@@ -27,7 +27,7 @@
 * **4.1. Concepto:** Empaqueta una app y sus dependencias en un contenedor compartiendo el *kernel* del host. No arranca un SO completo por instancia.
 * **4.2. Elementos:** *Docker Engine* (gestiona contenedores), *Imagen* (Plantilla de solo lectura de Docker Hub), *Contenedor* (Instancia viva), *Dockerfile* (Código para crear la imagen).
 * **4.3. Comparativa de Oro (VM vs. Docker):**
-  * **VM:** Gigabytes de tamaño, arranca en minutos, aislamiento HW completo, penalización de rendimiento (Overhead).
+  * **VM:** Gigabytes de tamaño, arranca en minutos, aislamiento HW completo, penalización de rendimiento (Overhead, consume recursos para SO).
   * **Docker:** Megabytes, arranca en milisegundos, aislamiento de proceso (comparte Kernel), rendimiento cuasi-nativo.
 * **4.4. Limitaciones:** El contenedor es *Stateless* (efímero, requiere configurar volúmenes para persistir datos). Menor aislamiento de seguridad que una VM.
 
@@ -36,7 +36,7 @@
 * **5.2. Escala pequeña (Docker Compose):** Orquesta multicontenedores (ej. App + BBDD) en un único host mediante un fichero YAML.
 * **5.3. Escala Enterprise (Kubernetes - K8s):**: plataforma open source de **orquestación de contenedores**. Automatiza el despliegue, el escalado y la gestión de aplicaciones containerizadas.
   * **Arquitectura:** *Control Plane* (Centro de mando), *Nodes* (Máquina ejecuta Pods), *Pods* (Unidad mínima, contiene contenedores) y *Kubelet* (Agente de cada Node que ejecuta y monitoriza Pods).
-  * **Funcionalidades:** *Autoescalado* (HPA, sube/baja réplicas pods por CPU), *Self-Healing* (mata y resucita pods colgados), y *Rolling Updates* (actualizaciones sin caída de servicio). *Balanceo de carga* y *Automatiza el despliegue*
+  * **Funcionalidades:** *Autoescalado* (HPA / Horizontal Pod Autoscaler, sube/baja réplicas pods por CPU), *Self-Healing* (mata y resucita pods colgados), y *Rolling Updates* (actualizaciones sin caída de servicio). *Balanceo de carga* y *Automatiza el despliegue*
 * **5.4. Soluciones Cloud (Managed):** EKS (AWS), AKS (Azure), GKE (Google).
 
 ## 6. Conclusión

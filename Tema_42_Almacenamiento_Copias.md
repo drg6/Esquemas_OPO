@@ -33,10 +33,10 @@ Abstrae el almacenamiento físico (discos y cabinas) en un pool lógico unificad
 ## 4. Copias de Seguridad (El escudo del Ayuntamiento)
 ENS exige *políticas de copias de seguridad* que garanticen la recuperación de los datos y los servicios ante incidentes.
 * **4.1. La Regla 3-2-1-1-0 (Recomendación CCN-CERT contra Ransomware):**
-  * **3** copias de los datos.
-  * En **2** soportes diferentes (Disco y Nube/Cinta LTO para retención a largo plazo).
+  * **3** copias de los datos. Dato original en producción + 2 copias de seguridad.
+  * En **2** soportes diferentes (Disco y Nube/Cinta LTO - Linear Tape-Open para retención a largo plazo).
   * **1** copia Off-Site (fuera del edificio, ej. Cloud AWS/Azure/Google).
-  * ⚠️ **1** copia **INMUTABLE** (WORM): El backup se bloquea por hardware/software durante X días para que ni un administrador comprometido ni un ransomware puedan borrarlo.
+  * ⚠️ **1** copia **INMUTABLE** (WORM - Write Once, Read Many): El backup se bloquea por hardware/software durante X días para que ni un administrador comprometido ni un ransomware puedan borrarlo.
   * **0** errores en la restauración (pruebas periódicas obligatorias).
 * **4.2. Tipos de Copia:**
   * **Full:** Todo. Restaura rapidísimo. Tarda y ocupa mucho. (Ej: Domingo)
@@ -47,7 +47,8 @@ ENS exige *políticas de copias de seguridad* que garanticen la recuperación de
 * **4.4. Tecnologías de Ahorro y Agilidad:**
   * **Deduplicación:** Elimina bloques repetidos (en origen o en destino) usando Hash SHA-256. Ahorra hasta un 90% de espacio.
   * **Snapshots:** Foto instantánea de la VM (*Snapshot*). Ideal para actualizar y dar marcha atrás al instante (*Nota: Un snapshot NO sustituye a un backup off-site*)
-  * **CDP (Continuous Data Protection):** Protección de datos en tiempo real para RPO=0. Guarda cada cambio en los datos en tiempo real en lugar de hacer copias periódicas.
+  * **CDP (*Continuous Data Protection*):** Protección de datos en tiempo real para lograr **RPO ≈ 0** (cero pérdida de datos). Guarda cada cambio al instante en lugar de hacer copias periódicas, permitiendo restaurar a cualquier punto exacto en el tiempo *(ej. en **Oracle** mediante los **Redo Logs** / Data Guard síncrono)*.
+
 
 ## 5. DRP (Disaster Recovery Plan) y Métricas Vitales
 * El Plan de Continuidad de Negocio municipal exige medir:
