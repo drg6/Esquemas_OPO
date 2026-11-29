@@ -6,16 +6,16 @@
 - **Impacto Financiero:** Obliga a transformar su modelo presupuestario, pasando de inversiones reales en hardware (*CAPEX*) a gasto corriente u operativo recurrente (*OPEX*).
 
 ## 2. Cloud Computing
-- **Definición (NIST):** Modelo que permite el acceso bajo demanda, a través de la red, a un conjunto de recursos compartidos que se aprovisionan rápidamente con mínima intervención. Pagando solo por lo que se utiliza, sin inversión inicial en hardware y con capacidad de escalar instantáneamente.
-- **5 Características Esenciales (El ADN del Cloud):** 
-  1. Autoservicio bajo demanda.
-  2. Acceso por red desde cualquier dispositivo.
-  3. Pool de recursos compartidos (multi-tenant).
-  4. **Elasticidad rápida** (crecer y decrecer automáticamente ante picos de demanda).
-  5. Pago por uso según consumo real.
+* **Definición (NIST):** Modelo que ofrece **recursos informáticos por Internet bajo demanda** (servidores, almacenamiento, aplicaciones) de forma rápida y con mínima gestión manual, sin inversión inicial en hardware.
+* **5 Características Esenciales (El ADN del Cloud):**
+  1. **Autoservicio bajo demanda:** El usuario contrata recursos automáticamente sin intervención humana.
+  2. **Acceso amplio por red:** Disponible desde cualquier lugar y dispositivo (PC, móvil, tablet).
+  3. **Pool de recursos compartidos (*Multi-tenant*):** Varios clientes comparten la misma infraestructura física de forma aislada.
+  4. **Elasticidad rápida:** Capacidad de crecer y decrecer automáticamente ante picos de demanda.
+  5. **Pago por uso:** Se paga únicamente por el consumo real realizado.
+
 
 ## 3. Modelos de Servicio: IaaS, PaaS, SaaS
-*(Se rigen por el **Modelo de Responsabilidad Compartida**, donde el proveedor asegura la infraestructura base (seguridad física y del hipervisor) y el Ayuntamiento protege sus datos y configuraciones según el ENS (parches del SO, MFA, cifrado de datos)).*
 - **3.1. IaaS (Infraestructura como Servicio):** 
   * El proveedor da una infraestructura virtualizada (CPU, RAM, Almacenamiento, Red).
   * El TIC del Ayuntamiento gestiona desde el Sistema Operativo (parches) hacia arriba.
@@ -32,6 +32,8 @@
   * Si solo es IaaS/Almacenamiento → **Contrato de Suministro**.
   * Si incluye desarrollo/SaaS → **Contrato de Servicios**.
   * Vía ágil de contratación: **Acuerdos Marco** de la DGRCC (Dirección General de Racionalización y Centralización de la Contratación).
+
+*(Se rigen por el **Modelo de Responsabilidad Compartida**, donde el proveedor asegura la infraestructura base (seguridad física y del hipervisor) y el Ayuntamiento protege sus datos y configuraciones según el ENS (parches del SO, MFA, cifrado de datos)).*
 
 ## 4. Modelos de Despliegue: Nubes privadas, públicas e híbridas
 - **4.1. Nube Pública:**

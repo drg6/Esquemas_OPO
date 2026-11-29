@@ -7,7 +7,7 @@
 
 ## 2. Servicios de Seguridad Aportados
 * **Confidencialidad:** Cifrado (AES-256). Solo los extremos pueden leer el dato.
-* **Integridad:** Hashes (SHA-256/HMAC) detectan si el paquete fue alterado.
+* **Integridad:** Hashes (SHA-256) detectan si el paquete fue alterado.
 * **Autenticación:** Certificados (X.509) o PSK (Pre-shared Key, clave compartida) validan quién está al otro lado.
 * **Anti-replay:** Protege contra la retransmisión de paquetes interceptados.
 

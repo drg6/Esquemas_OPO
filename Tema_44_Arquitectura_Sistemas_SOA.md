@@ -1,8 +1,8 @@
 # Tema 44.- Arquitecturas de Sistemas de Información. Arquitectura cliente-servidor. Arquitectura orientada a servicios. Buses de servicio empresarial, principios básicos, características, ventajas y funcionamiento. Arquitectura multicapa y modelo de aplicaciones web.
 
 ## 1. Introducción
-- **Concepto:** Una arquitectura de Sistemas de Información define cómo se estructuran, se reparten responsabilidades y se comunican los componentes de un sistema (interfaz, lógica y datos).
-- **Evolución:** Se pasa de sistemas monolíticos y centralizados a arquitecturas distribuidas y desacopladas (Cliente-Servidor → Multicapa/Web → SOA/ESB y Microservicios) para ganar **escalabilidad, mantenibilidad y reutilización**.
+- **Concepto:** Una arquitectura de Sistemas de Información define cómo se organizan y se comunican los componentes de un sistema (interfaz, lógica y datos).
+- **Evolución:** Se pasa de sistemas centralizados y monolíticos (Mainframe) a arquitecturas distribuidas y desacopladas (Cliente-Servidor → Multicapa+Web → SOA+ESB -> Microservicios) para ganar **escalabilidad, mantenibilidad y reutilización**.
 
 ## 2. Arquitectura Cliente-Servidor 
 - **2.1. Concepto:** Modelo distribuido donde un *Cliente* solicita un recurso/servicio y un *Servidor* procesa la petición y responde.
@@ -12,7 +12,7 @@
 
 ## 3. Arquitectura Orientada a Servicios (SOA)
 * **3.1. Concepto:** Paradigma que huye de aplicaciones monolíticas gigantes y diseña el software como un conjunto de **servicios reutilizables**.
-* **3.2. Principios clave:** Bajo acoplamiento (independientes de la tecnología), Abstracción (información mínima), Reusabilidad y *Stateless* .
+* **3.2. Principios clave:** Bajo acoplamiento (independientes de la tecnología), Abstracción (oculta la lógica interna exponiendo solo la interfaz mínima necesaria), Reusabilidad y *Stateless* (sin estado entre peticiones).
 * **3.3. Colaboración:**
   * *Orquestación:* Un proceso central "director de orquesta" dirige el flujo (Ej. estándar BPEL - Business Process Execution Language).
   * *Coreografía:* No hay controlador central, se comunican los servicios entre si.
@@ -23,7 +23,10 @@
 ## 4. Buses de Servicio Empresarial (ESB): principios básicos, características, ventajas y funcionamiento
 - **4.1. Concepto y Principios básicos:** 
   * Soluciona el "Problema Espagueti" (maraña de integraciones punto a punto entre Tributos, Padrón, al conectarse todos con todos). El ESB es el *middleware* central que elimina este caos: todos se conectan al ESB, y él reparte el tráfico.
-  * **Principios:** *Desacoplamiento de sistemas* (sin dependendecia entre aplicaciones, si cambias una la otra sigue funcionando porque hablan con el ESB), *virtualización de servicios* y *estandarización*.
+  - **Principios:**
+    * **Desacoplamiento** (las apps no se conocen entre sí; solo hablan con el ESB).
+    * **Virtualización** (oculta servicio tras una interfaz única).
+    * **Estandarización**
 - **4.2. Características (Las herramientas del ESB):**
     * **Enrutamiento:** Dirige el mensaje al servicio correcto.
     * **Transformación:** Traduce formatos (ej. recibe JSON y lo envía al *legacy* en XML).
@@ -34,7 +37,10 @@
     * **2. Transforma y Enruta:** Adapta el mensaje al formato que espera el servicio destino y se lo envía.
     * **3. Retorna:** Recibe el procesamiento del servicio, deshace la transformación y entrega la respuesta final al cliente.
 - **4.4. Ventajas:**
-  * Integración ágil de sistemas *legacy*, seguridad centralizada (valida firmas/tokens), monitorización unificada del tráfico y alta reutilización de servicios.
+  * **Integración *legacy*** (conecta sistemas antiguos sin reescribirlos).
+  * **Seguridad centralizada** (valida firmas y tokens en un solo punto).
+  * **Trazabilidad** (un único punto para ver logs, tráfico y detectar errores).
+  * **Reutilización alta** (un servicio se publica una vez y lo consumen varias apps).
 
 ## 5. Arquitectura Multicapa y Modelo de aplicaciones web
 - **5.1. Arquitectura Multicapa (N-Tier):**
@@ -42,15 +48,21 @@
     * **Capa de Presentación (Frontend):** Interfaz de usuario (HTML/CSS/JavaScript, Angular, React).
     * **Capa de Lógica de Negocio (Backend):** Reglas y validaciones (Spring Boot, Node.js).
     * **Capa de Datos:** Almacenamiento (Oracle, PostgreSQL).
-  * *Ventajas:* Cliente ligero (*thin client*), cada capa puede escalar de forma independiente y el mantenimiento se centraliza en el servidor.
+  * *Ventajas:* 
+    - *Cliente ligero* 
+    - *Escalabilidad* (cada capa puede escalar de forma independiente)
+    - *Mantenibilidad* (el mantenimiento se centraliza en el servidor).
 - **5.2. El Modelo Web Moderno (SPA + API REST):**
-  * **Frontend (SPA - Single Page Application):** HTML/JS (Next.js, Vue, React). Se ejecuta en el navegador del ciudadano. Carga dinámicamente sin refrescar la página entera mediante AJAX/Fetch.
+  * **Frontend (SPA - Single Page Application):** HTML/JS (Angular, Vue, React). Se ejecuta en el navegador del ciudadano. Carga dinámicamente sin refrescar la página entera mediante AJAX/Fetch.
   * **Backend (API REST):** Servidor sin estado que solo expone datos en JSON. No pinta HTML.
   * **Base de datos:** Oracle, PostgreSQL u otra base de datos accesible desde el backend.
-    **Ventajas del modelo SPA + API:** Separación clara de responsabilidades, experiencia de usuario fluida, la misma API puede alimentar web, app móvil y otros consumidores, facilita la reutilización de servicios.
+    **Ventajas del modelo SPA + API:** 
+    - *Desacoplamiento* (frontend y backend independientes).
+    - *Fluidez / UX* (navegación rápida sin recargar la página).
+    - *Multicanal* (una misma API alimenta web, app móvil y terceros).
+    - *Reutilización* (servicios compartidos entre distintas aplicaciones).
 - **5.3. De SOA a Microservicios:**
-  * SOA+ESB tiende a ser monolítico (punto único de fallo). La industria migra a **Microservicios** independientes.
-  * El ESB se sustituye por un **API Gateway**, que centraliza la seguridad (valida tokens JWT), limita el tráfico y enruta hacia las APIs ligeras.
+  * SOA+ESB tiende a convertirse en un cuello de botella central (punto único de fallo), por lo que la industria evoluciona hacia **Microservicios** independientes y desacoplados.
 
 ## 6. Conclusión
 La arquitectura del software municipal debe garantizar la interoperabilidad (ENI). La convivencia de sistemas *legacy* integrados mediante un robusto **ESB** bajo principios **SOA**, junto con las nuevas plataformas basadas en arquitecturas multicapa **SPA** que consumen **Microservicios** vía **API REST**, conforman el ecosistema tecnológico híbrido de cualquier Administración Pública del siglo XXI.

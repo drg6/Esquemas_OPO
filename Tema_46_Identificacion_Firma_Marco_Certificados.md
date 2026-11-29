@@ -26,7 +26,7 @@
   * *Concepto clave:* Define los Servicios de Confianza y la figura del **QTSP** (Prestador Cualificado de Servicios de Confianza).
   * *Principio de equivalencia:* Establece por ley que la **firma electrónica cualificada** tiene el mismo efecto jurídico que la firma manuscrita en toda la UE.
 - **3.2. Marco Nacional:**
-  * **Ley 6/2020:** Traspone el eIDAS y regula los prestadores de servicios de confianza cualificados en España.
+  * **Ley 6/2020:** Traspone el eIDAS y regula los prestadores cualificados de servicios de confianza en España.
   * **Ley 39/2015:** Art. 9 (Sistemas de Identificación) y Art. 10 (Sistemas de Firma).
   * **Ley 40/2015:** Art. 42 y 43 (Firma por actuación automatizada (trámite) con Sello de Órgano).
   * **Plataforma @firma:** Pasarela del Estado (Red SARA) que usan los Ayuntamientos para validar identidades y firmas.
@@ -38,12 +38,12 @@
 
 ## 5. Claves privadas, públicas y concertadas
 - **5.1. Claves Concertadas (Criptografía Simétrica):** Misma clave cifrar y descifrar (AES-256). Muy rápida, pero con el gran problema logístico de cómo distribuir la clave de forma segura. *Uso:* Bitlocker y TLS / IPSec
-- **5.2. Claves Públicas y Privadas (Criptografía Asimétrica):** par de claves matemáticamente relacionadas (RSA/ECDSA Curvas Elípticas — mayor seguridad con claves más cortas).
+- **5.2. Claves Públicas y Privadas (Criptografía Asimétrica):** par de claves matemáticamente relacionadas (RSA o Curvas Elípticas (ECC) — mayor seguridad con claves más cortas).
   * *Privada:* Secreta, solo en poder del titular (Firma y descifra).
   * *Pública:* Distribuida abiertamente en el certificado (Verifica y cifra).
-- **5.3. El proceso de firma (El Hash):**
-  1. El firmante calcula el **Hash SHA-256** del documento y la *firma* usando su *Clave Privada*.
-  2. El receptor *verifica* la firma con la *Clave Pública* para extraer Hash y comprueba que el Hash coincida con el del documento.
+  * *El proceso de firma (El Hash):* *
+    1. El firmante calcula el **Hash SHA-256** del documento y la *firma* usando su *Clave Privada*.
+    2. El receptor *verifica* la firma con la *Clave Pública* para extraer Hash y comprueba que el Hash coincida con el del documento.
 
 ## 6. Formatos de firma electrónica
 - **6.1. Formatos Base:**
