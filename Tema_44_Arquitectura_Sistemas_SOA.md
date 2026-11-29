@@ -1,11 +1,8 @@
 # Tema 44.- Arquitecturas de Sistemas de Información. Arquitectura cliente-servidor. Arquitectura orientada a servicios. Buses de servicio empresarial, principios básicos, características, ventajas y funcionamiento. Arquitectura multicapa y modelo de aplicaciones web.
 
 ## 1. Introducción
-- **Evolución:** De los sistemas centralizados (Mainframe monolítico, cuello de botella) a sistemas distribuidos (procesamiento cooperativo).
-- **Objetivos:** Superar las limitaciones del sistema centralizado buscando:
-  * **Escalabilidad:** Crecer en nodos horizontales (evita el techo físico del *escalado vertical*).
-  * **Tolerancia a fallos:** Alta disponibilidad (elimina el *SPOF - Punto Único de Fallo*).
-  * **Reusabilidad:** Lógica dividida e independiente (rompe el *código monolítico* cerrado).
+- **Concepto:** Una arquitectura de Sistemas de Información define cómo se estructuran, se reparten responsabilidades y se comunican los componentes de un sistema (interfaz, lógica y datos).
+- **Evolución:** Se pasa de sistemas monolíticos y centralizados a arquitecturas distribuidas y desacopladas (Cliente-Servidor → Multicapa/Web → SOA/ESB y Microservicios) para ganar **escalabilidad, mantenibilidad y reutilización**.
 
 ## 2. Arquitectura Cliente-Servidor 
 - **2.1. Concepto:** Modelo distribuido donde un *Cliente* solicita un recurso/servicio y un *Servidor* procesa la petición y responde.
@@ -20,7 +17,7 @@
   * *Orquestación:* Un proceso central "director de orquesta" dirige el flujo (Ej. estándar BPEL - Business Process Execution Language).
   * *Coreografía:* No hay controlador central, se comunican los servicios entre si.
 * **3.4. Implementación (El "Cómo"):**
-  * **SOAP (Web Services clásicos):** Usa XML, contrato estricto WSDL y UDII. Típico en AAPP (Plataforma PID/SCSP o @firma).
+  * **SOAP (Web Services clásicos):** Usa XML, contrato estricto WSDL y UDDI. Típico en AAPP (Plataforma PID/SCSP o @firma).
   * **REST (Arquitectura moderna):** Usa HTTP nativo CRUD(*POST*(C), *GET*(R), *PUT*(U), *DELETE*(D)), formatos ligeros (JSON).
 
 ## 4. Buses de Servicio Empresarial (ESB): principios básicos, características, ventajas y funcionamiento
