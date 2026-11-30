@@ -1,3 +1,56 @@
+# Tema 50.- Inteligencia Artificial: Conceptos básicos, tecnologías fundamentales y aplicaciones prácticas. Aprendizaje automático (Machine Learning). Aprendizaje supervisado, no supervisado y por refuerzo. Deep Learning. Aspectos éticos.
+
+## 1. Introducción
+- **Cambio de paradigma:** LA IA permite a las AAPP pasar de un modelo reactivo a uno **predictivo y automatizado**.
+- **El reto:** Delegar decisiones en algoritmos exige evitar sesgos y cumplir el **ENS**, el **RGPD** y el **AI Act**.
+
+## 2. IA: Conceptos básicos, tecnologías fundamentales y aplicaciones prácticas
+* **2.1. Conceptos básicos**
+  - **Definición:** Rama de la informática que simula la inteligencia humana (aprender y razonar) para tomar decisiones de forma *autónoma* a partir de datos.
+  - **Por capacidad:** **IA Débil/Estrecha** (actual, tareas concretas) vs. **IA General/AGI** (teórica, cualquier tarea humana).
+  - **Por enfoque:** **Simbólica** (reglas lógicas programadas) vs. **Conexionista** (aprende de datos; base del *Machine Learning*).
+* **2.2. Tecnologías y aplicaciones en AAPP**
+  - **Análisis predictivo (ML):** Anticipa tendencias, datos históricos (ej. fraude fiscal, demanda de servicios sociales).
+  - **NLP (Procesamiento Lenguaje Natural):** Entiende y genera texto/voz (ej. *chatbots* 24/7 en Sede Electrónica).
+  - **Visión Artificial:** Analiza imágenes/vídeo (ej. lectura de matrículas en Zonas de Bajas Emisiones).
+  - **RPA Cognitiva:** Automatiza tareas inteligentes (ej. reparto automático de expedientes en registro).
+  - **Despliegue seguro en AAPP:**
+    - **Copilotos (M365):** Exigen auditar antes los permisos de **Active Directory** para evitar fugas internas.
+    - **RAG (*Retrieval-Augmented Generation*):** La IA consulta solo normativa local en entorno privado, sin enviar datos ciudadanos a modelos públicos.
+
+## 3. Aprendizaje automático (Machine Learning)
+- El sistema infiere reglas matemáticas a partir de datos históricos, sin programarlo explícitamente.
+- **3.1. Supervisado** *(datos etiquetados)*: Aprende de respuestas conocidas → Ej. predecir si se concede una beca según el histórico.
+- **3.2. No supervisado** *(datos sin etiquetar)*: Busca patrones ocultos y agrupa (*clustering*) → Ej. detectar anomalías o fraude fiscal.
+- **3.3. Por refuerzo** *(prueba y error)*: Aprende con recompensas y penalizaciones → Ej. sincronizar semáforos según el tráfico en tiempo real, menos cola de coches 10 puntos y atasco -50 puntos.
+
+## 4. Deep Learning
+- Subconjunto del ML que usa **Redes Neuronales Profundas** (múltiples capas ocultas) para procesar datos crudos (imagen, audio, texto).
+- **CNN (Convolucionales → Imagen):** Visión artificial (ej. lectura de matrículas).
+- **RNN (Recurrentes → Tiempo):** Secuencias y series temporales (ej. predicción meteorológica).
+- **Transformers (Contexto/Atención):** Base de la **IA Generativa** y los **LLMs** (ChatGPT, Gemini, Claude) y generación multimedia (Midjourney, DALL-E).
+
+## 5. Aspectos éticos
+* **5.1. Riesgos éticos y técnicos**
+  - **Opacidad (Caja negra):** No se puede explicar por qué decidió la IA (vulnera la motivación del acto administrativo).
+  - **Sesgo (*Bias*):** Si los datos históricos discriminan, la IA amplifica esa discriminación.
+  - **Alucinaciones:** Inventa hechos o normativas con apariencia real (se mitiga con **RAG**).
+  - **Ciberseguridad (OWASP):** *Prompt Injection* (manipular el *chatbot* para sacar datos) y *Data Poisoning* (envenenar el entrenamiento).
+* **5.2. Marco legal: AI Act (Rgto. UE 2024/1689)**
+  - Supervisado en España por la **AESIA**. Clasifica la IA en 4 niveles de riesgo:
+  - **Inaceptable (Prohibido):** *Social scoring* o vigilancia biométrica masiva en tiempo real.
+  - **Alto riesgo (Supervisión humana / *Human-in-the-loop*):** Selección de personal (RRHH) o concesión de ayudas sociales.
+  - **Limitado (Transparencia):** Avisar al ciudadano de que habla con un *bot*.
+  - **Mínimo (Sin restricciones):** Filtros *antispam*.
+
+## 6. Conclusión
+- **Potencial:** El *Machine Learning*, el *Deep Learning* y el **RAG** impulsan una Administración proactiva.
+- **Seguridad:** Su implantación debe blindarse con el **ENS** (permisos AD, defensa frente a *Prompt Injection*).
+- **Garantía jurídica:** Siempre bajo el **AI Act** y supervisión humana para proteger los derechos del ciudadano.
+
+--------------
+
+
 # Tema 50. Inteligencia Artificial: Conceptos básicos, tecnologías fundamentales y aplicaciones prácticas. Aprendizaje automático (*Machine Learning*). Aprendizaje supervisado, no supervisado y por refuerzo. *Deep Learning*. Aspectos éticos.
 
 ## 1. Introducción
