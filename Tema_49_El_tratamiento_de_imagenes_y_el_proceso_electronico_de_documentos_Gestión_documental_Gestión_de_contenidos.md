@@ -1,46 +1,49 @@
 # Tema 49.- El tratamiento de imágenes y el proceso electrónico de documentos. Gestión documental. Gestión de contenidos.
 
 ## 1. Introducción
-* Las Leyes 39/2015 y 40/2015 obligan a que los procedimientos sean íntegramente electrónicos, prohíben (salvo excepciones) el documento en papel.
-* **El ecosistema:** Entra documento en papel, se **digitaliza** (Imagen y PDF/A) → se integra en un **Expediente** (ENI) → se custodia internamente (**DMS**) → y la información se publica al ciudadano (**CMS**).
+- Las Leyes 39/2015 y 40/2015 obligan a que los procedimientos sean íntegramente electrónicos.
+- **La cadena completa:** Entra papel → se **digitaliza** (Imagen y PDF/A) → pasa a **Documento/Expediente** (ENI) → se custodia internamente (**DMS**) → y la información se publica al ciudadano (**CMS**).
 
 ## 2. El tratamiento de imágenes (Del papel al píxel)
 * **2.1. Captura:** Resolución mínima exigida por el ENI para copias auténticas: **200 DPI** (puntos por pulgada) en B/N o escala de grises (8 bits).
 * **2.2. Formatos:**
   * *Transitorios:* TIFF (estándar, alta calidad, compresión sin pérdidas), JPEG (con pérdida, fotos), PNG (diseño web).
   * *Final (Archivo):* **PDF/A**, estándar ISO que incrusta fuentes y prohíbe multimedia para garantizar legibilidad a largo plazo.
-* **2.3. Pre-procesamiento:** 3 pasos para limpiar la imagen: binariza (la pasa a blanco y negro), endereza la hoja si entró torcida (deskewing) y limpia las motas de polvo (despeckling).
-* **2.4. Extracción de datos (El cerebro):** Para poder buscar texto o copiar datos
-  * **OCR:** Reconoce texto de imprenta. ⚠️ *Detalle clave:* Obligatorio para cumplir el **RD 1112/2018 de Accesibilidad** (permite que los lectores de pantalla lean el PDF a personas ciegas).
+* **2.3. Pre-procesamiento:** 3 pasos para limpiar la imagen: **binariza** (blanco y negro), **endereza** la hoja (*deskewing*) y **limpia** motas de polvo (*despeckling*).
+* **2.4. Extracción de datos:** Para poder buscar texto o copiar datos
+  * **OCR:** Reconoce texto de imprenta. Obligatorio para cumplir el **RD 1112/2018 de Accesibilidad** (lectores de pantalla).
   * **ICR:** Reconoce caligrafía manual mediante IA.
-  * **OMR:** Reconoce marcas en casillas (ej. exámenes o formularios de tributos).
+  * **OMR:** Reconoce marcas en casillas (exámenes o formularios).
 
-## 3. El proceso electrónico de documentos
-* **3.1. Documento y Expediente (ENI):**
-  * *Documento:* Archivo + Metadatos + Firma. Mismo valor legal que un documento original en papel
-  * *Expediente:* Conjunto de documentos + Índice electrónico firmado (garantiza que no se han añadido ni quitado documentos del expediente una vez cerrado, asegurando su integridad).
-* **3.2. Digitalización Certificada y OAMR (Oficina de Asistencia en Materia de Registro):**
-  * Se realiza en las Oficinas de Registro (SIR). Garantiza que la copia digital es exacta al original en papel mediante un Sello Electrónico de Órgano, permitiendo destruir (por norma general) el papel físico.
-  * *Alternativa "Papel Cero" nativo:* Uso de **tabletas de firma biométrica** en ventanilla para que el ciudadano firme sin llegar a imprimir el papel.
+ ## 3. El proceso electrónico de documentos
+- **3.1. Documento y Expediente (ENI):**
+  - **Documento Electrónico:** `Contenido + Firma Electrónica + Metadatos (eMGDE)` + **CSV** (Código Seguro de Verificación para validar copias en papel).
+  - **Expediente Electrónico:** Agrupación de documentos cerrada con un **Índice Electrónico firmado** (garantiza que no se añade ni quita nada).
+- **3.2. Digitalización Certificada y OAMR (Oficina de Asistencia en Materia de Registro):**
+  - Se realiza en las Oficinas de Registro (**SIR**). Garantiza que la copia digital es exacta al original en papel mediante un **Sello Electrónico de Órgano**, permitiendo destruir (por norma general) el papel físico.
+  - *Alternativa "Papel Cero" nativo:* Uso de **tabletas de firma biométrica** en ventanilla para firmar sin imprimir.
 
-## 4. Gestión Documental (DMS)
-* Normas y prácticas para administrar el flujo de información, garantizando su autenticidad e integridad. 
-* Norma base: **ISO 15489** (organiza, custodia y expurga).
-* *Las 5 Fases:* 1. Creación/Captura (digitalización certificada) -> 2. Tramitación (workflows) -> 3. Almacenamiento -> 4. Archivo (preservación) -> 5. Expurgo (destrucción legal dictaminada).
-* **4.1. Metadatos y el DIR3:** Uso del Esquema **eMGDE/Esquema de Metadatos para la Gestión del Documento Electrónico** del ENI para intercambio de documentos entre AAPP. Destaca el uso del código **DIR3** para identificar unívocamente al órgano productor o destino en toda la Administración.
-* **4.2. Infraestructura DMS:**
-  * Plataformas como **Alfresco** (Open Source) o SharePoint. Controlan el versionado, las auditorías de acceso y los flujos de trabajo (workflows) y avisan cuando se ha de firmar un documento. Usa el protcolo CMIS.
-  * Archivo final: Remisión al **Archivo Electrónico Único** (ej. plataforma ARCHIVE bajo estándar OAIS).
+## 4. Gestión documental 
+- **4.1. Concepto y Ciclo de Vida:**
+  - **SGD/DMS:** Sistema para gestionar el ciclo de vida del documento garantizando autenticidad e integridad (norma base **ISO 15489**).
+  - **Fases:** 1. Captura/Digitalización → 2. Tramitación (*workflows*) → 3. Almacenamiento → 4. Archivo (preservación) → 5. Expurgo (eliminación reglada).
+- **4.2. Funcionalidades (CABORT):** **C**aptura (OCR), **A**lmacenamiento (repositorio y versiones), **B**úsqueda (*full-text* y metadatos), **O**rganización (expedientes), **R**etención (archivo y expurgo) y **T**ramitación (*workflows* de aprobación y firma).
+- **4.3. Metadatos y Tecnologías DMS:**
+  - Uso del esquema **eMGDE** y del código **DIR3** (identifica unívocamente al órgano en toda la AAPP).
+  - **Soluciones:** **Alfresco** (Open Source, protocolo **CMIS**) y **SharePoint**; en la AGE, **INSIDE** (tramitación) y **ARCHIVE** (archivo definitivo basado en **OAIS**).
 
-## 5. Gestión de Contenidos (CMS)
-* Separa el diseño visual de los datos, permitiendo publicar sin saber programar.
-* **5.1. Tecnologías clave en AAPP:**
-  * **Portales Institucionales (Ministerios/Sedes críticas):** Soluciones robustas y seguras como *Drupal* (PHP, estándar del PAe - Portal de Administración Electrónica) o *Liferay* (Java).
-  * **Portales Ágiles (Ayuntamientos):** Dominio de **WordPress**. Fácil uso, pero exige parcheo constante de seguridad.
-  * **Tendencia (Headless CMS):** Sistemas "sin cabeza" que solo guardan texto y lo envían por APIs REST simultáneamente a la Web, la App móvil y los Kioscos digitales (**Omnicanalidad**).
+## 5. Gestión de contenidos 
+- **5.1. Concepto:** **CMS** permite **crear y publicar contenido web sin programar**, separando **contenido y presentación**.
+- **5.2. Arquitectura y Funcionalidades AAPP:**
+  - **Clásica:** *Frontend* (web pública) + *Backend* (panel **WYSIWYG**), con roles de aprobación, soporte **multiidioma** y accesibilidad (**WCAG 2.1 AA**).
+  - **Headless CMS:** Separa totalmente *backend* y *frontend* vía **APIs REST/GraphQL** para **omnicanalidad** (Web, App y Kioscos).
+- **5.3. Tecnologías CMS:** **WordPress** (ágil, requiere control de *plugins*), **Drupal** (robusto y seguro, estándar PAe) y **Liferay** (portales corporativos).
 
 ## 6. Conclusión
-El tránsito de la burocracia física a la e-Administración requiere una cadena tecnológica ininterrumpida. La correcta aplicación del OCR y los formatos PDF/A garantizan la accesibilidad y preservación; la plataforma **DMS** asegura el rigor jurídico del expediente mediante metadatos ENI y códigos DIR3; y finalmente, el **CMS** democratiza el acceso a esta información, ofreciendo al ciudadano sedes electrónicas transparentes, ágiles y omnicanales.
+El tránsito de la burocracia física a la e-Administración requiere una cadena tecnológica ininterrumpida.
+- **Imágenes y proceso electrónico:** La digitalización certificada, el **OCR** y el **PDF/A** garantizan accesibilidad y validez jurídica al eliminar el papel.
+- **DMS (ej. Alfresco):** Custodia el expediente bajo estándares (**ENI, ISO 15489, OAIS/ARCHIVE**).
+- **CMS (ej. Drupal):** Publica la Sede y portales de forma ágil, accesible (**WCAG 2.1**) y omnicanal.
 
 --------------------
 

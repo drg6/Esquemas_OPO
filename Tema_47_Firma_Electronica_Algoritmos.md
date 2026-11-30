@@ -1,9 +1,9 @@
 # Tema 47.- Identificación y firma electrónica. Algoritmos de cifrado simétricos y asimétricos. Prestación de servicios de certificación públicos y privados. Mecanismos de identificación y firma basados certificados X.500 y basados en datos biométricos.
 
 ## 1. Introducción
-- **El Objetivo Principal:** Trasladar la seguridad y confianza del mundo físico al entorno digital de las AAPP.
-- **El Doble Pilar:** La seguridad digital en las AAPP exige un motor matemático (Criptografía) y una infraestructura legal (Prestadores de certificación).
-- **Evolución:** La autenticación migra de "lo que se tiene" (Certificados) a "lo que se es" (Biometría).
+- **Objetivo y marco:** Trasladar la seguridad y validez jurídica del mundo físico al entorno digital de las AAPP (**Reglamento eIDAS** y **Ley 39/2015**).
+- **Doble pilar:** Se apoya en una base matemática (**criptografía** simétrica y asimétrica) y una infraestructura de confianza (**prestadores de certificación** públicos y privados).
+- **Mecanismos:** Combina la autenticación y firma basada en **certificados (X.500)** ("lo que se tiene") con la **biometría** ("lo que se es"), tendiendo al doble factor (MFA).
 
 ## 2. Identificación y firma electrónica
 - **2.1. Identificación vs. Firma (Ley 39/2015):** 
@@ -42,12 +42,13 @@
 
 ## 5. Mecanismos de identificación y firma basados certificados X.500 y basados en datos biométricos
 - **5.1. Basados en certificados X.500 (y LDAP):**
-  * *Directorio X.500:* Estándar jerárquico (LDAP es su protocolo de consulta).
-  * *Identificación:* El certificado X.509 identifica al titular mediante un *Distinguished Name* (CN=Nombre, O=Ayuntamiento) contra el Active Directory. Ej: *Smart Card Logon* (meter DNIe y PIN para desbloquear el PC).
-  * *Firma:* Uso del certificado para firmar resoluciones en el Portafirmas.
+  * *Directorio X.500:* Estándar jerárquico (**LDAP** es su protocolo de consulta).
+  * *Certificado X.509 y soportes:* Identifica de forma única al titular (nombre, DNI, organismo). Puede alojarse en **software** (archivo `.p12/.pfx` en el PC/navegador), en **hardware** (tarjeta criptográfica/DNIe, necesario para firma cualificada) o **en la nube** (ej. Cl@ve Firma).
+  * *Identificación:* Validación contra el **Active Directory (inciar sesión en pc)** o Sede Electrónica.
+  * *Firma:* Uso del certificado para firmar resoluciones en el **Portafirmas** o con **AutoFirma**.
 - **5.2. Basados en datos biométricos:**
-  * *Identificación (Rendimiento):* Huella, facial, iris. Se mide por el **FAR** (Ratio Falsa Aceptación, grave en seguridad) y el **FRR** (Ratio Falso Rechazo, grave en usabilidad). Su cruce es el **EER** (Equilibrio).
-  * *Firma biométrica:* Tabletas digitalizadoras que capturan la presión, velocidad e inclinación del trazo (datos biométricos dinámicos) y los incrustan cifrados en el PDF.
+  * *Identificación (Rendimiento):* Huella, facial, iris. Se mide por el **FAR** (Ratio Falsa Aceptación, grave en seguridad) y el **FRR** (Ratio Falso Rechazo, grave en usabilidad). Su cruce es el **EER** (Tasa de Igualdad de Error) punto de equilibrio FAR=FRR.
+  * *Firma biométrica:* Tabletas digitalizadoras que capturan la presión, velocidad e inclinación del trazo  y los incrustan cifrados en el PDF.
   * *Impacto RGPD (AAPP):* El dato biométrico es **Categoría Especial** (Art. 9 RGPD). Exige base legal reforzada y EIPD (Evaluación de Impacto). 
   La AEPD ha prohibido su uso para el **control horario (fichaje)** de funcionarios (brecha de seguridad expone datos biométricos de toda la plantilla), limitándolo a zonas críticas (ej. acceso al CPD).
   * *La solución permitida (Windows Hello for Business / FIDO2):* Modelo descentralizado. El patrón biométrico **nunca sale del PC**, custodiándose cifrado en el hardware local (chip **TPM**). Para el ENS, conforma un **Doble Factor (MFA)** transparente: el equipo físico (algo que tienes) + la huella/cara (algo que eres).

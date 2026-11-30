@@ -7,13 +7,13 @@
 
 ## 2. Sistemas de Gestión Documental (SGD / DMS)
 * **2.1. Concepto:** Plataformas para el ciclo de vida del documento vivo. 
-* **2.2. Funcionalidades (Mnemotecnia CABORV):** 
+* **2.2. Funcionalidades (Mnemotecnia CABORT):** 
   * **C**aptura (Digitalización/OCR).
-  * **A**lmacenamiento central.
-  * **B**úsqueda (Full-text search y metadatos).
-  * **O**rganización (Expedientes).
-  * **R**ecuperación (Control de Versiones, retención y eliminación).
-  * **V**alidación (Workflows de aprobación).
+  * **A**lmacenamiento (repositorio centralizado y control de versiones).
+  * **B**úsqueda (Full-text search/texto completo y metadatos).
+  * **O**rganización (Expedientes y clasificación).
+  * **R**etención (archivo y expurgo).
+  * **T**alidación (Workflows de aprobación y firma).
 * **2.3. Soluciones:** Alfresco y Nuxeo (Open Source/API-First), OpenText, SharePoint.
 * **2.4. DMS vs. Archivo Electrónico Único (El salto al ENI):**
   * El **DMS** (Ej: Alfresco) gestiona el expediente mientras está abierto. 
