@@ -32,7 +32,7 @@
   * Estructura dual: **Especificación** (interfaz pública y contratos) y **Cuerpo / Body** (implementación y lógica privada encapsulada).
   * *Ventaja de ejecución:* Al invocar un elemento del paquete, se carga el cuerpo entero en la SGA, agilizando llamadas posteriores.
 * **3.4. Cursores (Procesamiento Fila a Fila):**
-  * *Implícitos:* Gestionados automáticamente por Oracle (`SQL%ROWCOUNT`, `SQL%FOUND`).
+  * *Implícitos:* No se declaran; los crea Oracle automáticamente al ejecutar `INSERT`, `UPDATE`, `DELETE` o `SELECT INTO` (se consultan con `SQL%ROWCOUNT`, `SQL%FOUND`).
   * *Explícitos:* Control manual (`OPEN` $\rightarrow$ `FETCH` $\rightarrow$ `EXIT WHEN %NOTFOUND` $\rightarrow$ `CLOSE`) o automatizados con `FOR r IN (SELECT ...) LOOP`.
 * **3.5. Triggers (Disparadores de Eventos):**
   * Ejecución automática ante eventos DML (`INSERT`, `UPDATE`, `DELETE`), DDL o de sistema (`STARTUP`, `LOGON`).

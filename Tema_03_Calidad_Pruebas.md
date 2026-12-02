@@ -44,9 +44,9 @@ Estructura en pirámide: base ancha de pruebas rápidas/económicas que se reduc
   * *Técnicas:* Partición de equivalencia, **Análisis de Valores Límite** (fronteras), tablas de decisión y diagramas de transición de estados.
 * **4.3. Pruebas de Caja Gris:** Enfoque híbrido (conocimiento de esquema de BD o contratos OpenAPI sin auditar código línea a línea).
 * **4.4. Ecosistema de Herramientas:**
-  * *Unitarias:* JUnit (Java), PyTest (Python), NUnit (.NET), Jest (JS/TS).
-  * *End-to-End (E2E) y Navegador:* Selenium WebDriver, Playwright, Cypress.
+  * *Unitarias:* JUnit (Java), PyTest (Python), NUnit (.NET), Jest (JS/TS), Mockito
   * *APIs:* Postman, SoapUI (validación REST/SOAP y contratos JSON/XML).
+  * *Sistema (End-to-End (E2E) y Navegador):* Selenium WebDriver, Playwright, Cypress.
   * *Carga y Rendimiento:* Apache JMeter, Gatling (concurrencia masiva en sedes electrónicas).
   * *Seguridad:* **SAST** en reposo (SonarQube) y **DAST** en ejecución (OWASP ZAP).
 

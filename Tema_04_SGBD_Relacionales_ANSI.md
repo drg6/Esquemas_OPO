@@ -24,10 +24,10 @@
   * *Integridad de Entidad:* La clave primaria (PK) nunca admite valores nulos (`NULL`).
   * *Integridad Referencial:* Toda clave ajena (FK) debe coincidir con una PK existente o ser nula.
 * **3.3. Propiedades ACID:**
-  * **Atomicidad:** Todo o nada (sin estados intermedios).
-  * **Consistencia:** Transición exclusiva entre estados válidos del esquema.
-  * **Aislamiento:** Transacciones concurrentes sin interferencias (Niveles SQL: *Read Uncommitted*, *Read Committed*, *Repeatable Read*, *Serializable*).
-  * **Durabilidad:** Persistencia garantizada tras `COMMIT` vía ficheros de log (WAL/Redo Logs).
+  * **Atomicidad:** **Todo o nada** (sin estados intermedios).
+  * **Consistencia:** Transición exclusiva entre **estados válidos** del esquema.
+  * **Aislamiento:** Transacciones concurrentes **sin interferencias** (Niveles SQL: *Read Uncommitted*, *Read Committed*, *Repeatable Read*, *Serializable*).
+  * **Durabilidad:** **Persistencia** garantizada tras `COMMIT` vía ficheros de log (WAL/Redo Logs).
 * **3.4. Normalización (Reducción de Redundancias):**
   * **1FN:** Atributos atómicos; sin grupos repetitivos.
   * **2FN:** 1FN + dependencia funcional completa de la PK (claves compuestas).

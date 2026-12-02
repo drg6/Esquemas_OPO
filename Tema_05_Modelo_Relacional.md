@@ -34,7 +34,7 @@ Tanto las entradas como las salidas de cualquier operación son siempre relacion
   * *Usuario:* Triggers y procedimientos para reglas de negocio específicas.
 * **Las 12 Reglas de Codd (1985):** Espíritu formal para evaluar SGBD relacionales puros. Exigen representación única en tablas, acceso exclusivo mediante sublenguaje relacional, tratamiento sistemático de `NULL` e independencia física, lógica y de distribución (repartir datos entre servidores).
 
-## 5. Modelo Relacional. Normalización (Eliminación de Anomalías)
+## 5. Modelo Relacional. Normalización (Eliminación de Redundancias)
 Descomposición sistemática para erradicar redundancias y evitar anomalías de inserción, borrado y actualización:
 * **1FN:** Atributos atómicos; ausencia de grupos repetitivos.
 * **2FN:** 1FN + dependencia funcional completa de la PK (sin dependencias parciales).

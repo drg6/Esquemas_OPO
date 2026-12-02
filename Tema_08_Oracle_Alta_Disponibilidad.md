@@ -18,7 +18,7 @@
 
 ## 3. Oracle RAC (Real Application Clusters)
 * **3.1. Paradigma Activo-Activo:**
-  * Múltiples nodos procesan carga simultáneamente (**N Instancias en RAM $\leftrightarrow$ 1 única Base de Datos compartida en disco**), evitando tener hardware pasivo ocioso.
+  * Múltiples nodos procesan carga simultáneamente (**N Instancias en RAM --> 1 única Base de Datos compartida en disco**), evitando tener hardware pasivo ocioso.
 * **3.2. Componentes Arquitectónicos:**
   * **Almacenamiento compartido:** Red SAN/NAS gestionada mediante **Oracle ASM (*Automatic Storage Management*)**, que automatiza *striping*, espejado y rebalanceo de discos.
   * **Interconexión Privada (*Interconnect*):** Red dedicada de baja latencia (10/25 GbE o InfiniBand) para latidos (*heartbeats*) y tráfico de memoria entre nodos.

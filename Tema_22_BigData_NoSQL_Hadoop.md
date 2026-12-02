@@ -12,6 +12,7 @@
 * **Valor:** Utilidad real del dato. Sin valor, no tiene sentido almacenar el dato. Ej. usar datos de tráfico para reducir atascos.
 
 ## 3. Captura, análisis, transformación, almacenamiento y explotación de conjuntos masivos de datos. Ciclo de Vida 
+El orden lógico sigue el flujo ELT (frente al ETL tradicional de sistemas OLAP): primero se captura y almacena el dato en bruto (Data Lake), luego se transforma y finalmente se analiza.
 * **3.1. Captura (Ingesta):** Recolección. *Batch* (Apache Sqoop desde SGBDR) o *Streaming/Tiempo real* (Apache Kafka, Flume para IoT/Logs).
 * **3.2. Almacenamiento:** Guardar el dato bruto. Sistemas distribuidos (HDFS), Data Lakes (Amazon S3) y BD NoSQL.
 * **3.3. Transformación (Procesamiento):** Limpieza, normalización y preparación. Paradigma MapReduce o motores en memoria (Apache Spark).

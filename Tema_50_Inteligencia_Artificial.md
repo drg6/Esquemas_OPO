@@ -7,16 +7,16 @@
 ## 2. IA: Conceptos básicos, tecnologías fundamentales y aplicaciones prácticas
 * **2.1. Conceptos básicos**
   - **Definición:** Rama de la informática que simula la inteligencia humana (aprender y razonar) para tomar decisiones de forma *autónoma* a partir de datos.
-  - **Por capacidad:** **IA Débil/Estrecha** (actual, tareas concretas) vs. **IA General/AGI** (teórica, cualquier tarea humana).
-  - **Por enfoque:** **Simbólica** (reglas lógicas programadas) vs. **Conexionista** (aprende de datos; base del *Machine Learning*).
-* **2.2. Tecnologías y aplicaciones en AAPP**
+  - **Clasificación:**
+    - **Por capacidad:** **IA Débil/Estrecha** (actual, tareas concretas) vs. **IA General/AGI** (teórica, cualquier tarea humana).
+    - **Por enfoque:** **Simbólica** (reglas lógicas programadas) vs. **Conexionista** (aprende de datos; base del *Machine Learning*).
+* **2.2. Tecnologías**
   - **Análisis predictivo (ML):** Anticipa tendencias, datos históricos (ej. fraude fiscal, demanda de servicios sociales).
   - **NLP (Procesamiento Lenguaje Natural):** Entiende y genera texto/voz (ej. *chatbots* 24/7 en Sede Electrónica).
   - **Visión Artificial:** Analiza imágenes/vídeo (ej. lectura de matrículas en Zonas de Bajas Emisiones).
-  - **RPA Cognitiva:** Automatiza tareas inteligentes (ej. reparto automático de expedientes en registro).
-  - **Despliegue seguro en AAPP:**
-    - **Copilotos (M365):** Exigen auditar antes los permisos de **Active Directory** para evitar fugas internas.
-    - **RAG (*Retrieval-Augmented Generation*):** La IA consulta solo normativa local en entorno privado, sin enviar datos ciudadanos a modelos públicos.
+  - **RPA Cognitiva - Robotic Process Automation:** Automatiza tareas inteligentes (ej. reparto automático de expedientes en registro).
+* **2.3 Aplicaciones prácticas: Despliegue seguro en AAPP (ENS / RGPD)**
+  - La IA funciona en entornos privados consultando solo normativa local, garantizando que **los datos de los ciudadanos no salen fuera ni se usan para entrenar modelos públicos**.
 
 ## 3. Aprendizaje automático (Machine Learning)
 - El sistema infiere reglas matemáticas a partir de datos históricos, sin programarlo explícitamente.
@@ -34,14 +34,15 @@
 * **5.1. Riesgos éticos y técnicos**
   - **Opacidad (Caja negra):** No se puede explicar por qué decidió la IA (vulnera la motivación del acto administrativo).
   - **Sesgo (*Bias*):** Si los datos históricos discriminan, la IA amplifica esa discriminación.
-  - **Alucinaciones:** Inventa hechos o normativas con apariencia real (se mitiga con **RAG**).
+  - **Alucinaciones:** Inventa hechos o normativas con apariencia real (se mitiga conectando la IA solo a fuentes oficiales).
   - **Ciberseguridad (OWASP):** *Prompt Injection* (manipular el *chatbot* para sacar datos) y *Data Poisoning* (envenenar el entrenamiento).
-* **5.2. Marco legal: AI Act (Rgto. UE 2024/1689)**
-  - Supervisado en España por la **AESIA**. Clasifica la IA en 4 niveles de riesgo:
-  - **Inaceptable (Prohibido):** *Social scoring* o vigilancia biométrica masiva en tiempo real.
-  - **Alto riesgo (Supervisión humana / *Human-in-the-loop*):** Selección de personal (RRHH) o concesión de ayudas sociales.
-  - **Limitado (Transparencia):** Avisar al ciudadano de que habla con un *bot*.
-  - **Mínimo (Sin restricciones):** Filtros *antispam*.
+* **5.2. Marco legal**
+  AI Act (Rgto. UE 2024/1689),  supervisado en España por la **AESIA / Agencia Española de Supervisión de la Inteligencia Artificial)**. 
+  Clasifica la IA en 4 niveles de riesgo:
+    - **Inaceptable (Prohibido):** *Social scoring* o vigilancia biométrica masiva en tiempo real.
+    - **Alto riesgo (Supervisión humana / *Human-in-the-loop*):** Selección de personal (RRHH) o concesión de ayudas sociales.
+    - **Limitado (Transparencia):** Avisar al ciudadano de que habla con un *bot*.
+    - **Mínimo (Sin restricciones):** Filtros *antispam*.
 
 ## 6. Conclusión
 - **Potencial:** El *Machine Learning*, el *Deep Learning* y el **RAG** impulsan una Administración proactiva.

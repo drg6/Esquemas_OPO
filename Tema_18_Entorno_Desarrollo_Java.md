@@ -13,24 +13,25 @@
 
 ## 1. **Introducción:**
    * Origen (Sun Microsystems, 1995 / Oracle, 2010).
-   * Lenguaje dominante en AAPP y sector empresarial corporativo por su robustez, seguridad, ecosistema maduro y su independencia de plataforma.
+   * Java es uno de los principales lenguajes utilizados en el desarrollo de sistemas empresariales y aplicaciones de AAPP, debido a su robustez, seguridad, ecosistema maduro y su independencia de plataforma.
 
 ## 2. **Fundamentos Java:**
+   * Java es un lenguaje orientado a objetos, con tipado estático, compilado a bytecode y multiplataforma.
    * **Principio WORA (*Write Once, Run Anywhere*):** El código se compila una sola vez a un formato intermedio (*bytecode*, archivos `.class`) que se ejecuta en cualquier sistema operativo. 
    Código fuente (`.java`) -> Compilador (`javac`) -> *Bytecode* (`.class`) -> JVM.
    * **Arquitectura de Ejecución (3 Niveles):**
     - **JVM (*Java Virtual Machine*):** Motor que interpreta y compila (JIT - Just-In-Time) el *bytecode* a código máquina. Incluye el **Garbage Collector**.
     - **JRE (*Java Runtime Environment*):** JVM + Bibliotecas estándar de ejecución.
-    - **JDK (*Java Development Kit*):** JRE + Herramientas de desarrollo (compilador `javac`, empaquetador `jar`, depurador).
+    - **JDK (*Java Development Kit*):** JRE + Herramientas de desarrollo (compilador `javac`, empaquetador `jar`, depurador y javadoc).
    * **Gestión de memoria:** *Garbage Collector*, división generacional (*Young* vs *Old*) y recolectores concurrentes (G1, ZGC).
-   * **Soporte LTS:** Cadencia semestral frente a versiones corporativas de largo recorrido (Lambdas en version 8, HTTP Client en version 11, Records en version 17, Virtual Threads en version 21).
+   * **Soporte LTS:** Java mantiene una cadencia de publicación semestral, con versiones LTS (Long-Term Support) que ofrecen un periodo de mantenimiento ampliado. Entre las versiones de referencia destacan Java 8, 11, 17, 21 y 25.
 
 ## 3. Ediciones y Perfiles de la Plataforma
   * **Java SE (*Standard Edition*):** Núcleo del lenguaje y bibliotecas base (colecciones, concurrencia, E/S, red).
   * **Jakarta EE (antiguo Java EE):** Especificación (gobernada por la *Eclipse Foundation*, migrada al paquete `jakarta.*`) que define contratos e interfaces para arquitecturas empresariales. Se organiza en **Perfiles**:
-    * **Core Profile:** Conjunto mínimo para microservicios y contenedores (CDI Lite [Inyección dep], JSON, REST).
-    * **Web Profile:** Orientado a aplicaciones web dinámicas ligeras.
-    * **Full Platform:** Especificación completa para sistemas corporativos pesados.
+    * **Core Profile:** Conjunto mínimo CDI Lite, REST, JSON y servicios básicos.
+    * **Web Profile:** Orientado a aplicaciones web dinámicas ligeras. Servlet, Faces, Persistence, CDI, REST, etc.
+    * **Full Platform:** Incorpora el conjunto completo de especificaciones empresariales.
   * **Java ME (*Micro Edition*):** Edición reducida para dispositivos con recursos muy limitados de memoria, procesamiento y pantalla, IoT y tarjetas inteligentes (*JavaCard*).
 
 ## 4. Arquitectura de N-Capas (Jakarta EE)

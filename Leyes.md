@@ -12,14 +12,19 @@ Memorizar por parejas lógicas:
 - **Ley 39/2015 (LPAC)** — Procedimiento Administrativo Común.
 - **Ley 40/2015 (LRJSP)** — Régimen Jurídico del Sector Público.
 - **RD 203/2021** — Reglamento de actuación y funcionamiento del sector público por medios electrónicos (desarrolla las dos anteriores).
+
 - **RD 4/2010 (ENI)** — Esquema Nacional de Interoperabilidad.
 - **RD 311/2022 (ENS)** — Esquema Nacional de Seguridad actual (deroga al antiguo **RD 3/2010**, hermano gemelo del ENI).
+
 - **Regl. (UE) 2016/679 (RGPD)** — Reglamento General de Protección de Datos.
 - **LO 3/2018 (LOPDGDD)** — Protección de Datos Personales y garantía de los derechos digitales.
+
 - **Regl. (UE) 910/2014 (eIDAS)** — Identificación electrónica y servicios de confianza.
 - **Ley 6/2020** — Reguladora de determinados aspectos de los servicios electrónicos de confianza (complementa a eIDAS en España).
-- **Ley 9/2017 (LCSP)** — Contratos del Sector Público.
+
 - **RD 1112/2018** — Accesibilidad de sitios web y apps móviles del sector público (transpone la **Dir. UE 2016/2102**).
+
+- **Ley 9/2017 (LCSP)** — Contratos del Sector Público.
 
 ---
 
