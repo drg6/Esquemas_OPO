@@ -13,7 +13,7 @@
   * **B**úsqueda (Full-text search/texto completo y metadatos).
   * **O**rganización (Expedientes y clasificación).
   * **R**etención (archivo y expurgo).
-  * **T**alidación (Workflows de aprobación y firma).
+  * **T**ramitación (Workflows de aprobación y firma).
 * **2.3. Soluciones:** Alfresco y Nuxeo (Open Source/API-First), OpenText, SharePoint.
 * **2.4. DMS vs. Archivo Electrónico Único (El salto al ENI):**
   * El **DMS** (Ej: Alfresco) gestiona el expediente mientras está abierto. 

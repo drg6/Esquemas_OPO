@@ -27,18 +27,18 @@
     * **Soluciones multilaterales** (compartir y reutilizar componentes)
 
 
-## 4. Dimensiones de la Interoperabilidad (Las 4 Capas)
-1. **Jurídica:** Marco legal que autoriza y da validez al intercambio (leyes, convenios de cesión, firma electrónica y RGPD).
-2. **Organizativa:** Acuerdos de Nivel de Servicio (SLA), alineación de procesos de negocio y designación de responsables.
-3. **Semántica (El gran reto):** Que los datos signifiquen lo mismo al intercambiarlos. 
+## 4. Dimensiones de la Interoperabilidad 
+1. **Jurídica (¿Cómo nos ponemos de acuerdo?):** Marco legal que autoriza y da validez al intercambio (leyes, convenios de cesión, firma electrónica y RGPD).
+2. **Organizativa (¿Cómo nos ponemos de acuerdo?):** Acuerdos de Nivel de Servicio (SLA), alineación de procesos de negocio y designación de responsables.
+3. **Semántica (¿Entendemos lo mismo?):** Que los datos signifiquen lo mismo al intercambiarlos. 
    * *Soluciones:* Modelos de datos comunes, vocabularios y código unívoco de oficina **DIR3**.
-4. **Técnica:** Infraestructuras, conectividad física y lógica, protocolos y formatos (REST, XML) y servicios comunes (Red SARA, PID, SIR).
+4. **Técnica: (¿Cómo lo conectamos?)** Infraestructuras, conectividad física y lógica, protocolos, formatos o catálogo de estándares (REST, XML) y servicios comunes (Red SARA, PID, SIR).
   
 ## 5. Normas Técnicas de Interoperabilidad (NTI)
-Desarrollan técnicamente el ENI mediante especificaciones concretas.
-- Digitalización, Copiado auténtico, Documento, Expediente, Gestión documental.
+Desarrollan técnicamente el ENI mediante especificaciones concretas. 12 NTIs.
+- Digitalización, Copiado auténtico, Documento, Expediente, Gestión  de documentos electrónicos
 - Catálogo de estándares, Modelos de datos, Firma.
-- Red SARA, Intermediación PID/SCSP, Reutilización.
+- Red SARA, Intermediación PID/SCSP, Intercambio de asientos registrales (SICRES), Reutilización.
 
 ## 6. Intercambio de Datos y Sistemas de Cooperación
 La SGAD (Secretaría General de Administración Digital) provee las infraestructuras que los Ayuntamientos consumen:
