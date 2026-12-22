@@ -10,11 +10,11 @@
   * *Ventajas:* Máximo rendimiento, Baja latencia, Bajo coste. *Inconvenientes:* No se comparte -> islas de datos, Escalabilidad limitada, Punto único de fallo.
   * *Uso AAPP:* Servidores pequeños, estaciones de trabajo
 * **2.2. NAS (Network Attached Storage):**
-  * Acceso por **Red LAN** a nivel de **Ficheros** (NFS en Linux, Samba en Windows).
+  * Acceso por **Red LAN** a nivel de **Ficheros** (NFS en Linux, Samba en Windows). *RAID 6*
   * *Ventajas:* Compartir ficheros entre servidores, escalabilidad. *Inconvenientes:* Ethernet -> latencia mayor
   * *Uso AAPP:* Carpetas departamentales, documentos de usuario (Synology, QNAP, Dell).
 * **2.3. SAN (Storage Area Network):**
-  * Red de fibra **dedicada y separada** de la LAN, para acceso a nivel de **Bloques**. El servidor lo ve como un disco local "bruto".
+  * Red de fibra **dedicada y separada** de la LAN, para acceso a nivel de **Bloques**. El servidor lo ve como un disco local "bruto". *RAID 10*
   * *Protocolos:* **Fibre Channel (FC)** (rendimiento premium) o **iSCSI** (sobre IP, más barato).
   * *Ventajas:* Máximo rendimiento (I/O intensivo). *Inconvenientes:* Coste elevado (switches FC, HBA — Host Bus Adapters)
   * *Uso AAPP:* Datastores de virtualización (VMware/Hyper-V) y BBDD pesadas (Oracle, SQL Server).
@@ -26,6 +26,7 @@ Abstrae el almacenamiento físico (discos y cabinas) en un pool lógico unificad
   * **RAID 0 (Striping / Reparto):** Reparte los archivos entre los discos. Máxima velocidad, pero 0 redundancia (si cae uno, se pierde todo). Mínimo 2 discos.
   * **RAID 1 (Mirror / Espejo):** Clon exacto y simultáneo. Máxima seguridad, tolerancia a la pérdida de 1 disco. Mínimo 2 discos.
   * **RAID 5 (Paridad distribuida):** Reparte archivos entre discos y guarda cálculo matemático. Si muere 1 disco, lo reconstruye "adivinando" los datos. Mínimo 3 discos. Habitual en cabinas de almacenamiento.
+  - **RAID 6 (Doble paridad distribuida):** Evolución de RAID 5 con dos bloques de paridad independientes distribuidos entre los discos. Tolera el fallo simultáneo de hasta 2 discos. Mínimo 4 discos (capacidad útil: N-2). Penaliza más la escritura, pero es el estándar en cabinas NAS, backups y discos de gran capacidad (varios TB) donde la reconstrucción es lenta.
   * **RAID 10 (Espejos + Reparto):** Combina RAID 1 y RAID 0. Máxima velocidad y máxima seguridad (ideal para Bases de Datos como Oracle). Mínimo 4 discos.
 * **3.2. Software-Defined Storage (SDS):** VMware vSAN o Ceph (open source). El software une por red los discos locales de decenas de servidores distintos para crear una única "súper cabina" virtual.
 * **3.3. Thin Provisioning:** Técnica que asigna a un volumen lógico más capacidad de la que físicamente existe. El SO cree que tiene un disco de 1TB, pero la cabina solo consume el espacio real que se va escribiendo. Maximiza el ahorro.
